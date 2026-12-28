@@ -31,7 +31,7 @@ function seed($status = 'uninstalled')
     global $sql;
     $sql->exec("DELETE FROM us_plugins; DELETE FROM us_plugin_hooks;
         INSERT INTO us_plugin_hooks VALUES ('getsettings', 'login.php', 'bottom', 'hooks/loginbottom.php', 0)");
-    $sql->prepare("INSERT INTO us_plugins VALUES (7, 'getsettings', ?, ?, CURRENT_TIMESTAMP)")
+    $sql->prepare("INSERT INTO us_plugins VALUES (7, 'getsettings', ?, ?, '2000-01-01 00:00:00')")
         ->execute([$status, '["prior",7]']);
 }
 
