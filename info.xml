@@ -4,7 +4,7 @@
   <author>Envesko</author>
   <website>https://github.com/envesko/userspice-get-settings</website>
   <version>2.0.0</version>
-  <release>Unreleased</release>
+  <release>December 28, 2026</release>
   <tested>6.2.1</tested>
   <fa_icon>fa fa-cog</fa_icon>
   <description>Access your UserSpice settings with a single getSettings() call anywhere in your code. No additional queries to write, no configuration required.</description>

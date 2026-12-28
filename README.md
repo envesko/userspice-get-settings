@@ -5,7 +5,7 @@ No additional queries to write, no configuration required.
 
 ## Changes in 2.0.0
 
-**Unreleased.** This version targets UserSpice 6.2.1.
+**Released December 28, 2026.** This version targets UserSpice 6.2.1.
 
 - Activation removes the obsolete login hook from 1.001.
 - A successful lookup still returns a row object. A failed lookup returns
@@ -28,15 +28,15 @@ Download UserSpice from [userspice.com](https://userspice.com/).
 ### Recommended (via Spice Shaker)
 
 1. Open **Spice Shaker** in the UserSpice Admin Dashboard.
-2. Search for **getSettings Function**. Use these steps once 2.0.0 appears in the catalog.
+2. Search for **getSettings Function** and select **2.0.0** if listed.
+   Otherwise, [install it manually](#manually).
 3. Choose **Download**, then **Check it Out!**.
 4. As a master account, open **Plugin Manager**, install the plugin if prompted and activate it.
 
 ### Manually
 
-1. Extract the packaged `getsettings.zip`. For a published version, use the
-   installer attached to its GitHub release. GitHub's automatic source ZIP
-   uses a different folder name.
+1. Download and extract `getsettings.zip` from the 2.0.0 GitHub release.
+   GitHub's automatic source ZIP uses a different folder name.
 2. Copy the `getsettings` folder into `usersc/plugins/`. The manifest should
    be at `usersc/plugins/getsettings/info.xml`.
 3. As a master account, open **Plugin Manager** and activate **getSettings Function**.
@@ -73,8 +73,8 @@ requested ID and reason. If the plugin is optional, check
 Check callers before deactivating the plugin. UserSpice stops loading the
 helper on subsequent requests while the plugin is inactive.
 
-- **Active installation.** When 2.0.0 is available in Spice Shaker, updating
-  runs the migration automatically. For a manual upgrade, deactivate the
+- **Active installation.** If Spice Shaker lists **2.0.0**, choose **Update**
+  to run the migration automatically. For a manual upgrade, deactivate the
   plugin, replace the `getsettings` folder and activate it again.
 - **Inactive installation.** Replace the folder and leave the plugin inactive
   until you need it. The next activation removes the disabled login hook.
