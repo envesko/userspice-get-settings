@@ -1,31 +1,16 @@
 <?php
-require_once("init.php");
-if (in_array($user->data()->id, $master_account)){
 
+if (!isset($user, $master_account) || !$user->isLoggedIn() || !in_array($user->data()->id, $master_account)) {
+    return;
+}
 
-	$db = DB::getInstance();
-	include "plugin_info.php";
+include __DIR__ . '/plugin_info.php';
+$db = DB::getInstance();
 
-	$check = $db->query("SELECT * FROM us_plugins WHERE plugin = ?",array($plugin_name))->count();
-	if($check > 0){
-		err($plugin_name.' has already been installed!');
-	}else{
-		$fields = array(
-			'plugin'=>$plugin_name,
-			'status'=>'installed',
-		);
-		$db->insert('us_plugins',$fields);
-		if(!$db->error()) {
-			err($plugin_name.' installed');
-			logger($user->data()->id,"USPlugins",$plugin_name." installed");
-		} else {
-			err($plugin_name.' was not installed');
-			logger($user->data()->id,"USPlugins","Failed to to install plugin, Error: ".$db->errorString());
-		}
-	}
-
-	$hooks = [];
-	$hooks['login.php']['bottom'] = 'hooks/loginbottom.php';
-	registerHooks($hooks,$plugin_name);
-
+// The manager includes install.php on every activation. Keep existing migration history.
+$registration = $db->query('SELECT id FROM us_plugins WHERE plugin = ?', [$plugin_name]);
+if (!$registration->error() && $registration->count() === 0) {
+    if ($db->insert('us_plugins', ['plugin' => $plugin_name, 'status' => 'installed'])) {
+        logger($user->data()->id, 'USPlugins', $plugin_name . ' installed');
+    }
 }
