@@ -28,10 +28,10 @@ Download UserSpice from [userspice.com](https://userspice.com/).
 ### Recommended (via Spice Shaker)
 
 1. Open **Spice Shaker** in the UserSpice Admin Dashboard.
-2. Search for **getSettings Function** and select **2.0.0** if listed.
-   Otherwise, [install it manually](#manually).
+2. Search for **getSettings Function**. If the result does not show **v2.0.0**,
+   [install it manually](#manually).
 3. Choose **Download**, then **Check it Out!**.
-4. As a master account, open **Plugin Manager**, install the plugin if prompted and activate it.
+4. As a master account, open **Plugin Manager** and choose **Activate** for **getSettings Function**.
 
 ### Manually
 
