@@ -1,3 +1,3 @@
 <?php
-$plugin_name = "getsettings"; 
- ?>
+
+$plugin_name = 'getsettings';
