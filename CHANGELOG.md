@@ -1,6 +1,6 @@
 # Change history
 
-## 2.0.0 (Unreleased)
+## 2.0.0 (December 28, 2026)
 
 - Updated the plugin for the UserSpice 6.2.1 installation and migration lifecycle.
   Migration `00001` removes the obsolete login hook, including disabled copies.
